@@ -1,5 +1,6 @@
 # zellij-mcp-server (https://github.com/kui04/zellij-mcp-server) is not in
-# nixpkgs, so build the latest release tag from source.
+# nixpkgs. Track the upstream `main` branch from source, because the server
+# follows the `zellij` command line as it changes and tagging lags behind.
 final: prev: {
   zellij-mcp-server = final.callPackage (
     {
@@ -8,7 +9,11 @@ final: prev: {
       fetchFromGitHub,
     }:
     let
-      version = "0.1.1";
+      # Commit of `main`. To bump: set the new `rev`, run
+      # `nix-prefetch-url --unpack https://github.com/kui04/zellij-mcp-server/archive/<rev>.tar.gz`
+      # for `hash`, then build once and copy the `cargoHash` from the error.
+      rev = "e6c3f348327beef337ae6c8fa307f7735488a493";
+      version = "0.1.2-unstable-2026-11-28";
     in
     rustPlatform.buildRustPackage {
       pname = "zellij-mcp-server";
@@ -17,11 +22,11 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "kui04";
         repo = "zellij-mcp-server";
-        tag = "v${version}";
-        hash = "sha256-qkvNqyoniFEXAwjUOOPmx6Ydoh2XJD8VF81xP/TIXTo=";
+        inherit rev;
+        hash = "sha256-USvcS1etO3hPHg9qC+MhERYRvo4r/zGUwg41rtRX6NU=";
       };
 
-      cargoHash = "sha256-PczBg1pIY68+RPkiK0Dlz9kYq+njqrc3Y2P+wDOpJ/U=";
+      cargoHash = "sha256-flaIondO/90Iv1wAEH/W8NDjd7ZehuvmsXEHPrr/v/4=";
 
       # The e2e suite drives a real `zellij 0.46.1` session and needs a
       # terminal, which the build sandbox lacks. Run the unit and fixture
