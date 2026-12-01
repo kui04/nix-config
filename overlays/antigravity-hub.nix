@@ -4,17 +4,17 @@
 # replaces the source; the rest of the nixpkgs recipe is reused unchanged.
 final: prev:
 let
-  version = "2.35.2";
-  buildId = "4585983447007232";
+  version = "2.37.0";
+  buildId = "6712985268387840";
 
   sources = {
     x86_64-linux = {
       platform = "linux-x64";
-      hash = "sha256-LTPbKCsemzx1gsFA2rnoaEjxs3oFv6Sh3/f0TeG/ME8=";
+      hash = "sha256-pBXZNuaCFy6TCbrJNhf/XIhYA8yK7xh7uCziex4Emrk=";
     };
     aarch64-linux = {
       platform = "linux-arm";
-      hash = "sha256-jevgvhGpqJq0ShAjPj/e+46K0ltc7+tY8kV9GNCrkHA=";
+      hash = "sha256-B71UZvYsuFNFCRrQhcYDlUl7IWDshJ2bGFuHfj7VjpA=";
     };
   };
 
