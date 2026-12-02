@@ -1,8 +1,8 @@
 {
   "packages": [
+    "npm:pi-syntax-guard",
     "npm:pi-zentui",
-    "git:github.com/fgrehm/pi-ollama-cloud",
-    "git:github.com/kui04/pi-ast-edit@dev"
+    "git:github.com/fgrehm/pi-ollama-cloud"
   ],
 
   "followUpMode": "all",
@@ -11,25 +11,5 @@
   "httpIdleTimeoutMs": 60000,
   "npmCommand": [ "npm" ],
   "tuiMode": "fullscreen",
-  "defaultTools":["+codemode"],
-
-  "observational-memory": {
-    "observeAfterTokens": 10000,
-    "reflectAfterTokens": 20000,
-    "compactAfterTokens": 81000,
-    "compactAfterTokensMode": "ratio",
-    "compactAfterTokensRatio": 0.618,
-    "observationsPoolMaxTokens": 20000,
-    "observationsPoolTargetTokens": 10000,
-    "agentMaxTurns": 16,
-    "model": { "thinking": "low" },
-    "passive": false,
-    "debugLog": false
-  },
-
-  "ast-edit": {
-    "traceEnabled": true,
-    "autoReflect": true,
-    "reflectAfterErrors": 5
-  }
+  "defaultTools":["+codemode"]
 }
