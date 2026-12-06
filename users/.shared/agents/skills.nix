@@ -15,9 +15,17 @@ let
     hash = "sha256-+UIqBnzyeIOvJSKYaDaE3GYPEpLw7qQqyUw5S971AfU=";
   };
 
+  googleGeminiDemolab = pkgs.fetchFromGitHub {
+    owner = "google-gemini";
+    repo = "demolab";
+    rev = "6a5e364114af46a31afd64f833a41e3d83271da6";
+    hash = "sha256-Mbhmr/V9as9LFfl132EhD9MR2Hngi1ApmUEMDgeXF3Y=";
+  };
+
   # name -> path to the skill directory
   thirdParty = {
     skill-creator = "${anthropicsSkills}/skills/skill-creator";
+    deep-research = "${googleGeminiDemolab}/skills/deep-research";
   };
 in
 pkgs.runCommand "agent-skills" { } ''
