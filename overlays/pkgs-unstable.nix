@@ -5,10 +5,8 @@
 
     # unstable package overlays
     overlays = [
-      (import ./hmcl.nix)
       (import ./antigravity-hub.nix)
-      (import ./zellij.nix)
-      (import ./zellij-mcp.nix)
+      (import ./hmcl.nix)
     ];
   };
 }

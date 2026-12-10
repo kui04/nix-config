@@ -24,8 +24,9 @@ let
 
   # name -> path to the skill directory
   thirdParty = {
-    skill-creator = "${anthropicsSkills}/skills/skill-creator";
+    agent-browser = "${pkgs.unstable.agent-browser}/skills/agent-browser";
     deep-research = "${googleGeminiDemolab}/skills/deep-research";
+    skill-creator = "${anthropicsSkills}/skills/skill-creator";
   };
 in
 pkgs.runCommand "agent-skills" { } ''

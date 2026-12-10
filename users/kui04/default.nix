@@ -81,6 +81,7 @@ in
     nf = "nix flake new -t github:nix-community/nix-direnv";
     niri-socket = "export NIRI_SOCKET=$(find /run/user/$(id -u) -maxdepth 1 -name 'niri.*.sock' 2>/dev/null | head -n1)";
     reboot-to-win = "systemctl reboot --boot-loader-entry=auto-windows";
+    z = "zellij";
     # nixos-rebuild commands (flake)
     ug = "sudo nixos-rebuild switch --flake ~/.nix-config#thinkbook && flatpak --user update";
     up = "sudo nix flake update --flake ~/.nix-config";
