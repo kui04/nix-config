@@ -9,10 +9,10 @@ ipv6: true
 
 geodata-mode: true
 
-geox-url: 
-  geoip:  "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat"
-  geosite: "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat"
-  mmdb: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb"
+geox-url:
+    geoip: "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat"
+    geosite: "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat"
+    mmdb: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb"
 
 geo-auto-update: true
 geo-update-interval: 24
@@ -21,126 +21,126 @@ global-client-fingerprint: chrome
 find-process-mode: off
 
 profile:
-  store-selected: false
-  store-fake-ip: true
+    store-selected: false
+    store-fake-ip: true
 
 dns:
-  enable: true
-  listen: 127.0.0.1:1053
-  ipv6: true
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-filter: 
-    - "*.lan"
-    - "*.local"
-    - "*.localhost"
-    - "*.test"
-    - localhost.ptlogin2.qq.com
-    - "+.msftconnecttest.com"
-    # 以下域名返回真实 IP,避免 fake-ip 干扰连通性检测、NTP 对时、STUN 通话
-    - "+.msftncsi.com"
-    - "time.*.com"
-    - "+.pool.ntp.org"
-    - "+.ntp.org.cn"
-    - "+.market.xiaomi.com"
-    - "stun.*.*"
-    - "+.stun.*.*"
-    - "+.stun.*.*.*"
-  # Only names proven to be Chinese use a domestic resolver, where CDN geo
-  # matters. Everything else goes to Cloudflare through the proxy.
-  respect-rules: true
-  default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-  proxy-server-nameserver:
-    - https://doh.pub/dns-query
-  nameserver:
-    - https://1.1.1.1/dns-query
-  direct-nameserver:
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
-  direct-nameserver-follow-policy: true
-  nameserver-policy:
-    "geosite:cn,private":
-      - https://doh.pub/dns-query
-      - https://dns.alidns.com/dns-query
+    enable: true
+    listen: 127.0.0.1:1053
+    ipv6: true
+    enhanced-mode: fake-ip
+    fake-ip-range: 198.18.0.1/16
+    fake-ip-filter:
+        - "*.lan"
+        - "*.local"
+        - "*.localhost"
+        - "*.test"
+        - localhost.ptlogin2.qq.com
+        - "+.msftconnecttest.com"
+        # 以下域名返回真实 IP,避免 fake-ip 干扰连通性检测、NTP 对时、STUN 通话
+        - "+.msftncsi.com"
+        - "time.*.com"
+        - "+.pool.ntp.org"
+        - "+.ntp.org.cn"
+        - "+.market.xiaomi.com"
+        - "stun.*.*"
+        - "+.stun.*.*"
+        - "+.stun.*.*.*"
+    # Only names proven to be Chinese use a domestic resolver, where CDN geo
+    # matters. Everything else goes to Cloudflare through the proxy.
+    respect-rules: true
+    default-nameserver:
+        - 223.5.5.5
+        - 119.29.29.29
+    proxy-server-nameserver:
+        - https://doh.pub/dns-query
+    nameserver:
+        - https://1.1.1.1/dns-query
+    direct-nameserver:
+        - https://doh.pub/dns-query
+        - https://dns.alidns.com/dns-query
+    direct-nameserver-follow-policy: true
+    nameserver-policy:
+        "geosite:cn,private":
+            - https://doh.pub/dns-query
+            - https://dns.alidns.com/dns-query
 
 proxies:
-  - name: "tuic"
-    type: tuic
-    server: SERVER_IP_OR_DOMAIN
-    port: 8443
-    uuid: TUIC_UUID
-    password: "TUIC_PASSWORD"
-    congestion-controller: bbr
-    udp-relay-mode: native
-    sni: TLS_SERVER_NAME
-    alpn: ["h3"]
-    skip-cert-verify: false
-    fingerprint: FINGERPRINT
+    - name: "tuic"
+      type: tuic
+      server: SERVER_IP_OR_DOMAIN
+      port: 8443
+      uuid: TUIC_UUID
+      password: "TUIC_PASSWORD"
+      congestion-controller: bbr
+      udp-relay-mode: native
+      sni: TLS_SERVER_NAME
+      alpn: ["h3"]
+      skip-cert-verify: false
+      fingerprint: FINGERPRINT
 
-  - name: "hysteria2"
-    type: hysteria2
-    server: SERVER_IP_OR_DOMAIN
-    port: 443
-    ports: 20000-50000
-    password: "HY2_PASSWORD"
-    sni: TLS_SERVER_NAME
-    skip-cert-verify: false
-    fingerprint: FINGERPRINT
-    fast-open: true
+    - name: "hysteria2"
+      type: hysteria2
+      server: SERVER_IP_OR_DOMAIN
+      port: 443
+      ports: 20000-50000
+      password: "HY2_PASSWORD"
+      sni: TLS_SERVER_NAME
+      skip-cert-verify: false
+      fingerprint: FINGERPRINT
+      fast-open: true
 
-  - name: "vless-reality-vision"
-    type: vless
-    server: SERVER_IP_OR_DOMAIN
-    port: 443
-    uuid: "VLESS_UUID"
-    network: tcp
-    udp: true
-    tls: true
-    flow: xtls-rprx-vision
-    servername: TLS_SERVER_NAME
-    client-fingerprint: chrome
-    packet-encoding: xudp
-    skip-cert-verify: true
-    reality-opts:
-      public-key: "VLESS_PUBLIC_KEY"
-      short-id: ""
+    - name: "vless-reality-vision"
+      type: vless
+      server: SERVER_IP_OR_DOMAIN
+      port: 443
+      uuid: "VLESS_UUID"
+      network: tcp
+      udp: true
+      tls: true
+      flow: xtls-rprx-vision
+      servername: TLS_SERVER_NAME
+      client-fingerprint: chrome
+      packet-encoding: xudp
+      skip-cert-verify: true
+      reality-opts:
+          public-key: "VLESS_PUBLIC_KEY"
+          short-id: ""
 
 proxy-groups:
-  - name: "Proxy"
-    type: select
-    proxies:
-      - tuic
-      - vless-reality-vision
-      - hysteria2
-      - DIRECT
+    - name: "Proxy"
+      type: select
+      proxies:
+          - tuic
+          - vless-reality-vision
+          - hysteria2
+          - DIRECT
 
 rules:
-  # 广告屏蔽
-  - GEOSITE,category-ads-all,REJECT
+    # 广告屏蔽
+    - GEOSITE,category-ads-all,REJECT
 
-  # 私有网络直连
-  - GEOSITE,private,DIRECT
-  - GEOIP,private,DIRECT,no-resolve
+    # 私有网络直连
+    - GEOSITE,private,DIRECT
+    - GEOIP,private,DIRECT,no-resolve
 
-  # 国外域名一律走代理,不为省流量按 CDN 直连:
-  # google-play@cn 含 redirector.c.play.google.com(Play 商店下载)。
+    # 国外域名一律走代理,不为省流量按 CDN 直连:
+    # google-play@cn 含 redirector.c.play.google.com(Play 商店下载)。
 
-  # Google 系全部走代理,必须位于 GEOSITE,cn 之前 ——
-  # geosite:cn 含有 dl.google.com、clientservices.googleapis.com 等条目,
-  # 并通过 tld-cn 直连全部 .cn 域名(googleapis.cn、google.cn 等)
-  - GEOSITE,google,Proxy
+    # Google 系全部走代理,必须位于 GEOSITE,cn 之前 ——
+    # geosite:cn 含有 dl.google.com、clientservices.googleapis.com 等条目,
+    # 并通过 tld-cn 直连全部 .cn 域名(googleapis.cn、google.cn 等)
+    - GEOSITE,google,Proxy
 
-  # 非中国域名走代理(包含 GFW 列表)
-  - GEOSITE,geolocation-!cn,Proxy
+    # 非中国域名走代理(包含 GFW 列表)
+    - GEOSITE,geolocation-!cn,Proxy
 
-  # 中国大陆域名直连
-  - GEOSITE,cn,DIRECT
+    # 中国大陆域名直连
+    - GEOSITE,cn,DIRECT
 
-  # 其余域名解析出真实 IP 后按归属直连;不能加 no-resolve,
-  # 否则带域名的连接会跳过此规则,漏网的国内域名会被误代理
-  - GEOIP,cn,DIRECT
+    # 其余域名解析出真实 IP 后按归属直连;不能加 no-resolve,
+    # 否则带域名的连接会跳过此规则,漏网的国内域名会被误代理
+    - GEOIP,cn,DIRECT
 
-  # 兜底规则
-  - MATCH,Proxy
+    # 兜底规则
+    - MATCH,Proxy

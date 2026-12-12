@@ -3,10 +3,12 @@
 Home Manager manages `root` on a non-NixOS Debian VPS. One `sing-box` process serves three inbounds:
 
 - TUIC v5 on UDP 8443. This is the default low-latency path.
-- Hysteria2 on UDP 443. This is the throughput path. The client uses port hopping on UDP 20000-50000.
+- Hysteria2 on UDP 443. This is the throughput path. The client uses port hopping on UDP
+  20000-50000.
 - VLESS Reality Vision on TCP 443. This is the stable TCP path. It needs no domain or certificate.
 
-The client uses a manual selector. TUIC is the default. You can force Hysteria2 or Reality at any time.
+The client uses a manual selector. TUIC is the default. You can force Hysteria2 or Reality at any
+time.
 
 ## Quick start
 
@@ -47,7 +49,8 @@ ls /etc/ssh/ssh_host_ed25519_key.pub || ssh-keygen -A
 cat /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-Add the key to `proxy-vps` in `secrets/secrets.nix`. Use only the host key from `/etc/ssh/ssh_host_ed25519_key.pub`.
+Add the key to `proxy-vps` in `secrets/secrets.nix`. Use only the host key from
+`/etc/ssh/ssh_host_ed25519_key.pub`.
 
 ### 5. Check the Reality target
 
@@ -70,8 +73,8 @@ cd /root/.nix-config
 TLS_SERVER_NAME="${TLS_SERVER_NAME:-www.cloudflare.com}" ./users/fkgfw/gen.sh 2>&1 | tee /root/client-configs.txt
 ```
 
-Copy the printed sing-box client config to the client. This command rotates all proxy credentials. Remove the local copy
-after you save the config:
+Copy the printed sing-box client config to the client. This command rotates all proxy credentials.
+Remove the local copy after you save the config:
 
 ```sh
 shred -u /root/client-configs.txt
@@ -85,8 +88,8 @@ nix run github:nix-community/home-manager/release-26.05 -- switch -b backup \
   --flake path:/root/.nix-config#fkgfw
 ```
 
-The `-b backup` flag is for the first switch. It moves Debian's existing `/root/.bashrc` and `/root/.profile` to
-`.backup`.
+The `-b backup` flag is for the first switch. It moves Debian's existing `/root/.bashrc` and
+`/root/.profile` to `.backup`.
 
 ### 8. Verify the service
 
@@ -108,10 +111,11 @@ sing-box check -c /etc/sing-box/config.json
 systemctl restart sing-box
 ```
 
-The printed client config is a manual selector with `tuic` as the default. To force another path, set `default` to
-`hysteria2` or `vless-reality-vision`, or use the local API/dashboard. A selector switch interrupts existing connections
-so that all traffic moves to the selected path. TUIC 0-RTT is off because the official documentation recommends it for
-replay safety; TUIC is still multiplexed, so the latency impact is small.
+The printed client config is a manual selector with `tuic` as the default. To force another path,
+set `default` to `hysteria2` or `vless-reality-vision`, or use the local API/dashboard. A selector
+switch interrupts existing connections so that all traffic moves to the selected path. TUIC 0-RTT is
+off because the official documentation recommends it for replay safety; TUIC is still multiplexed,
+so the latency impact is small.
 
 Later switches use the `hs` alias:
 
@@ -123,8 +127,8 @@ If `hs` is not defined in a login shell, run `source ~/.bashrc` once.
 
 ## Firewall
 
-Do not replace or flush the VPS firewall. Add the required rules to the existing firewall and to the cloud security
-group. Table and chain names differ between VPS images, so adjust the examples below.
+Do not replace or flush the VPS firewall. Add the required rules to the existing firewall and to the
+cloud security group. Table and chain names differ between VPS images, so adjust the examples below.
 
 Required inbound rules:
 
@@ -138,12 +142,12 @@ Required inbound rules:
 | ICMP     | -           | Path MTU discovery         |
 | ICMPv6   | -           | Path MTU discovery over v6 |
 
-The cloud firewall sees the original destination port. It must allow UDP 8443 and UDP 20000-50000. On the VPS, the
-port-hopping redirect runs in prerouting before the input filter, so allowing UDP 443 is usually enough for the filter.
-Allowing the range is harmless.
+The cloud firewall sees the original destination port. It must allow UDP 8443 and UDP 20000-50000.
+On the VPS, the port-hopping redirect runs in prerouting before the input filter, so allowing UDP
+443 is usually enough for the filter. Allowing the range is harmless.
 
-Add the rules before any final drop or reject rule. `nft add` and `iptables -A` append; use `nft insert` or a rule
-position if your chain ends with a drop.
+Add the rules before any final drop or reject rule. `nft add` and `iptables -A` append; use
+`nft insert` or a rule position if your chain ends with a drop.
 
 ### nftables example
 
@@ -188,9 +192,11 @@ ip6tables -A INPUT -p udp --dport 20000:50000 -j ACCEPT
 ip6tables -t nat -A PREROUTING -p udp --dport 20000:50000 -j REDIRECT --to-ports 443
 ```
 
-If you use `ufw`, open the same ports and add the NAT redirect separately. `ufw` only manages the filter rules.
+If you use `ufw`, open the same ports and add the NAT redirect separately. `ufw` only manages the
+filter rules.
 
-Persist the rules with the firewall service your VPS already uses. Do not overwrite `/etc/nftables.conf` blindly.
+Persist the rules with the firewall service your VPS already uses. Do not overwrite
+`/etc/nftables.conf` blindly.
 
 ## Problems
 

@@ -6,8 +6,8 @@
 
 <why>easily skimmable API docs.</why>
 
-When you document your item, the first sentence becomes the "summary sentence" that is extracted and shown in the module
-summary:
+When you document your item, the first sentence becomes the "summary sentence" that is extracted and
+shown in the module summary:
 
 ```rust
 /// This is the summary sentence, shown in the module summary.
@@ -17,10 +17,11 @@ summary:
 fn some_item() { }
 ```
 
-Since Rust API documentation is rendered with a fixed max width, there is a naturally preferred sentence length you
-should not exceed to keep things tidy on most screens.
+Since Rust API documentation is rendered with a fixed max width, there is a naturally preferred
+sentence length you should not exceed to keep things tidy on most screens.
 
-If you keep things in a line, your docs will become easily skimmable. Compare, for example, the standard library:
+If you keep things in a line, your docs will become easily skimmable. Compare, for example, the
+standard library:
 
 ![TEXT](https://media.githubusercontent.com/media/microsoft/rust-guidelines/19723b30aadf1854fef6a56c2da2395dc03255c1/src/guidelines/docs/M-FIRST-DOC-SENTENCE_GOOD.png)
 
@@ -45,8 +46,8 @@ pub mod ffi {
 }
 ```
 
-The rest of the module documentation should be comprehensive, i.e., cover the most relevant technical aspects of the
-contained items, including
+The rest of the module documentation should be comprehensive, i.e., cover the most relevant
+technical aspects of the contained items, including
 
 - what the module contains
 - when it should be used, possibly when not
@@ -62,8 +63,8 @@ Great examples include:
 - [`std::pin`](https://doc.rust-lang.org/stable/std/pin/index.html)
 - [`std::option`](https://doc.rust-lang.org/stable/std/option/index.html)
 
-This does not mean every module should contain all of these items. But if there is something to say about the
-interaction of the contained types, their module documentation is the right place.
+This does not mean every module should contain all of these items. But if there is something to say
+about the interaction of the contained types, their module documentation is the right place.
 
 [M-DOC-FIRST-SENTENCE]: #M-DOC-FIRST-SENTENCE
 
@@ -71,8 +72,9 @@ interaction of the contained types, their module documentation is the right plac
 
 <why>established Rust documentation practices.</why>
 
-Public library items must contain the canonical doc sections. The summary sentence must always be present. Extended
-documentation and examples are strongly encouraged. The other sections must be present when applicable.
+Public library items must contain the canonical doc sections. The summary sentence must always be
+present. Extended documentation and examples are strongly encouraged. The other sections must be
+present when applicable.
 
 ```rust
 /// Summary sentence < 15 words.
@@ -97,8 +99,8 @@ documentation and examples are strongly encouraged. The other sections must be p
 pub fn foo() {}
 ```
 
-In contrast to other languages, you should not create a table of parameters. Instead parameter use is explained in plain
-text. In other words, do not
+In contrast to other languages, you should not create a table of parameters. Instead parameter use
+is explained in plain text. In other words, do not
 
 ```rust,ignore
 /// Copies a file.
@@ -125,12 +127,13 @@ fn copy(src: File, dst: File) {}
 
 <why>re-exported items that fit in with their siblings.</why>
 
-When publicly re-exporting crate items via `pub use foo::Foo` or `pub use foo::*`, they show up in an opaque re-export
-block. In most cases, this is not helpful to the reader:
+When publicly re-exporting crate items via `pub use foo::Foo` or `pub use foo::*`, they show up in
+an opaque re-export block. In most cases, this is not helpful to the reader:
 
 ![TEXT](https://media.githubusercontent.com/media/microsoft/rust-guidelines/19723b30aadf1854fef6a56c2da2395dc03255c1/src/guidelines/docs/M-DOC-INLINE_BAD.png)
 
-Instead, you should annotate them with `#[doc(inline)]` at the `use` site, for them to be inlined organically:
+Instead, you should annotate them with `#[doc(inline)]` at the `use` site, for them to be inlined
+organically:
 
 ```rust,edition2021,ignore
 # pub(crate) mod foo { pub struct Foo; }
@@ -145,12 +148,13 @@ pub use foo::Foo;
 
 ![TEXT](https://media.githubusercontent.com/media/microsoft/rust-guidelines/19723b30aadf1854fef6a56c2da2395dc03255c1/src/guidelines/docs/M-DOC-INLINE_GOOD.png)
 
-This does not apply to `std` or 3rd party types; these should always be re-exported without inlining to make it clear
-they are external.
+This does not apply to `std` or 3rd party types; these should always be re-exported without inlining
+to make it clear they are external.
 
 > ### <alert></alert> Still avoid glob exports
 >
-> The `#[doc(inline)]` trick above does not change [M-NO-GLOB-REEXPORTS]; you generally should not re-export items via
-> wildcards.
+> The `#[doc(inline)]` trick above does not change [M-NO-GLOB-REEXPORTS]; you generally should not
+> re-export items via wildcards.
 
-[M-NO-GLOB-REEXPORTS]: https://microsoft.github.io/rust-guidelines/guidelines/libs/resilience/#M-NO-GLOB-REEXPORTS
+[M-NO-GLOB-REEXPORTS]:
+    https://microsoft.github.io/rust-guidelines/guidelines/libs/resilience/#M-NO-GLOB-REEXPORTS

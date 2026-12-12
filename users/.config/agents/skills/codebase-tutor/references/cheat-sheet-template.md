@@ -1,7 +1,7 @@
 # Ephemeral Personal Cheat-Sheet Template
 
-> **Rule**: Deliver this cheat sheet inline in chat (or as an isolated ephemeral output outside the repository). NEVER
-> write or commit it into the target repository.
+> **Rule**: Deliver this cheat sheet inline in chat (or as an isolated ephemeral output outside the
+> repository). NEVER write or commit it into the target repository.
 
 ````markdown
 # Mental Map: <Repository Name> (HEAD: <short_sha>)

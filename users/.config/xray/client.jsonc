@@ -2,69 +2,50 @@
 // The actual config is stored in secrets/xray-client.age
 {
     "log": {
-        "loglevel": "warning"
+        "loglevel": "warning",
     },
     "dns": {
         "servers": [
             {
                 "address": "1.1.1.1",
-                "domains": [
-                    "geosite:geolocation-!cn"
-                ]
+                "domains": ["geosite:geolocation-!cn"],
             },
             {
                 "address": "223.5.5.5",
-                "domains": [
-                    "geosite:cn"
-                ],
-                "expectIPs": [
-                    "geoip:cn"
-                ]
+                "domains": ["geosite:cn"],
+                "expectIPs": ["geoip:cn"],
             },
             {
                 "address": "114.114.114.114",
-                "domains": [
-                    "geosite:cn"
-                ]
+                "domains": ["geosite:cn"],
             },
-            "localhost"
-        ]
+            "localhost",
+        ],
     },
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
             {
-                "domain": [
-                    "geosite:category-ads-all"
-                ],
-                "outboundTag": "block"
+                "domain": ["geosite:category-ads-all"],
+                "outboundTag": "block",
             },
             {
-                "domain": [
-                    "geosite:cn"
-                ],
-                "outboundTag": "direct"
+                "domain": ["geosite:cn"],
+                "outboundTag": "direct",
             },
             {
-                "domain": [
-                    "geosite:geolocation-!cn"
-                ],
-                "outboundTag": "proxy"
+                "domain": ["geosite:geolocation-!cn"],
+                "outboundTag": "proxy",
             },
             {
-                "ip": [
-                    "223.5.5.5"
-                ],
-                "outboundTag": "direct"
+                "ip": ["223.5.5.5"],
+                "outboundTag": "direct",
             },
             {
-                "ip": [
-                    "geoip:cn",
-                    "geoip:private"
-                ],
-                "outboundTag": "direct"
-            }
-        ]
+                "ip": ["geoip:cn", "geoip:private"],
+                "outboundTag": "direct",
+            },
+        ],
     },
     "inbounds": [
         {
@@ -73,24 +54,20 @@
             "port": 10808,
             "protocol": "socks",
             "settings": {
-                "udp": true
+                "udp": true,
             },
             "sniffing": {
                 "enabled": true,
-                "destOverride": [
-                    "http",
-                    "tls",
-                    "quic"
-                ],
-                "routeOnly": true
-            }
+                "destOverride": ["http", "tls", "quic"],
+                "routeOnly": true,
+            },
         },
         {
             "tag": "http-in",
             "protocol": "http",
             "listen": "127.0.0.1",
-            "port": 10809
-        }
+            "port": 10809,
+        },
     ],
     "outbounds": [
         {
@@ -105,11 +82,11 @@
                             {
                                 "id": "SERVERID", // Needs to match server side
                                 "encryption": "none",
-                                "flow": "xtls-rprx-vision"
-                            }
-                        ]
-                    }
-                ]
+                                "flow": "xtls-rprx-vision",
+                            },
+                        ],
+                    },
+                ],
             },
             "streamSettings": {
                 "network": "tcp",
@@ -119,17 +96,17 @@
                     "serverName": "www.bing.com", // A website that support TLS1.3 and h2. If your dest is `1.1.1.1:443`, then leave it empty
                     "publicKey": "PUBLICKEY", // run `xray x25519` to generate. Public and private keys need to be corresponding.
                     "spiderX": "", // If your dest is `1.1.1.1:443`, then you can fill it with `/dns-query/` or just leave it empty
-                    "shortId": "" // Required
-                }
-            }
+                    "shortId": "", // Required
+                },
+            },
         },
         {
             "tag": "direct",
-            "protocol": "freedom"
+            "protocol": "freedom",
         },
         {
             "tag": "block",
-            "protocol": "blackhole"
-        }
-    ]
+            "protocol": "blackhole",
+        },
+    ],
 }

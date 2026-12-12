@@ -1,15 +1,11 @@
 {
-  "packages": [
-    "npm:pi-syntax-guard",
-    "npm:pi-zentui",
-    "git:github.com/fgrehm/pi-ollama-cloud"
-  ],
+    "packages": ["npm:pi-syntax-guard", "npm:pi-zentui", "git:github.com/fgrehm/pi-ollama-cloud"],
 
-  "followUpMode": "all",
-  "quietStartup": true,
-  "steeringMode": "all",
-  "httpIdleTimeoutMs": 60000,
-  "npmCommand": [ "npm" ],
-  "tuiMode": "fullscreen",
-  "defaultTools":["+codemode"]
+    "followUpMode": "all",
+    "quietStartup": true,
+    "steeringMode": "all",
+    "httpIdleTimeoutMs": 60000,
+    "npmCommand": ["npm"],
+    "tuiMode": "fullscreen",
+    "defaultTools": ["+codemode"]
 }

@@ -1,6 +1,5 @@
 // Soft: rounded cards with the app icon, hairline border, and soft shadow.
-name "Soft"
-
+name Soft
 tokens {
     width 360
     radius 16
@@ -10,8 +9,7 @@ tokens {
     spacing 4
     font "Sarasa UI SC"
     font-size 13
-    border 1 "border"
-    shadow "soft"
-    mark "icon"
+    border 1 border
+    shadow soft
+    mark icon
 }
-

@@ -55,12 +55,16 @@ def resolve_state_path(repo_path: Path, state_dir: str | None) -> Path:
     return base / "state.json"
 
 
-def enrich_concepts(repo_path: Path, concepts: list[dict[str, Any]], commit_sha: str) -> list[dict[str, Any]]:
+def enrich_concepts(
+    repo_path: Path, concepts: list[dict[str, Any]], commit_sha: str
+) -> list[dict[str, Any]]:
     for c in concepts:
         c.setdefault("olm_level", 0)
         c.setdefault("independent_checks", [])
         c.setdefault("recorded_misconceptions", [])
-        c.setdefault("fsrs", {"difficulty": 5.0, "stability_days": 1.0, "due_utc": None, "lapses": 0})
+        c.setdefault(
+            "fsrs", {"difficulty": 5.0, "stability_days": 1.0, "due_utc": None, "lapses": 0}
+        )
         raw_anchors = c.get("code_anchors") or c.get("anchors") or []
         enriched = []
         for a in raw_anchors:
@@ -137,19 +141,30 @@ def cmd_status(args: argparse.Namespace) -> None:
         return
     now = utc_now()
     bars = [
-        {"id": c["id"], "title": c["title"], "olm_level": c["olm_level"], "bar": render_bar(c["olm_level"])}
+        {
+            "id": c["id"],
+            "title": c["title"],
+            "olm_level": c["olm_level"],
+            "bar": render_bar(c["olm_level"]),
+        }
         for c in state.get("concepts", [])
     ]
-    print(json.dumps({
-        "exists": True,
-        "state_path": str(path),
-        "head_commit_at_last_session": state.get("head_commit_at_last_session"),
-        "current_head_commit": head_commit(repo),
-        "learner_profile": state.get("learner_profile"),
-        "progress_bars": bars,
-        "open_questions": state.get("open_questions", []),
-        "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }, indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "exists": True,
+                "state_path": str(path),
+                "head_commit_at_last_session": state.get("head_commit_at_last_session"),
+                "current_head_commit": head_commit(repo),
+                "learner_profile": state.get("learner_profile"),
+                "progress_bars": bars,
+                "open_questions": state.get("open_questions", []),
+                "timestamp_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 def cmd_init(args: argparse.Namespace) -> None:
@@ -171,7 +186,12 @@ def cmd_init(args: argparse.Namespace) -> None:
         "open_questions": [],
     }
     save_state(path, state)
-    print(json.dumps({"status": "initialized", "state_path": str(path), "concepts_count": len(concepts)}, indent=2))
+    print(
+        json.dumps(
+            {"status": "initialized", "state_path": str(path), "concepts_count": len(concepts)},
+            indent=2,
+        )
+    )
 
 
 def cmd_update(args: argparse.Namespace) -> None:
@@ -183,10 +203,15 @@ def cmd_update(args: argparse.Namespace) -> None:
         return
 
     if args.check_type == "verbal_claim":
-        print(json.dumps({
-            "promoted": False,
-            "rejected_reason": "Verbal 'got it' claims cannot promote OLM level; require independent verification.",
-        }, indent=2))
+        print(
+            json.dumps(
+                {
+                    "promoted": False,
+                    "rejected_reason": "Verbal 'got it' claims cannot promote OLM level; require independent verification.",
+                },
+                indent=2,
+            )
+        )
         return
 
     if args.check_type not in VALID_CHECK_TYPES:
@@ -227,14 +252,20 @@ def cmd_update(args: argparse.Namespace) -> None:
 
     state["head_commit_at_last_session"] = head_commit(repo)
     save_state(path, state)
-    print(json.dumps({
-        "concept_id": concept["id"],
-        "olm_level": concept["olm_level"],
-        "bar": render_bar(concept["olm_level"]),
-        "promoted": promoted,
-        "checks_accumulated": len(concept.get("independent_checks", [])),
-        "fsrs": concept["fsrs"],
-    }, indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "concept_id": concept["id"],
+                "olm_level": concept["olm_level"],
+                "bar": render_bar(concept["olm_level"]),
+                "promoted": promoted,
+                "checks_accumulated": len(concept.get("independent_checks", [])),
+                "fsrs": concept["fsrs"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 def cmd_negotiate(args: argparse.Namespace) -> None:
@@ -252,12 +283,17 @@ def cmd_negotiate(args: argparse.Namespace) -> None:
         concept["olm_level"] = max(concept.get("olm_level", 0), 4)
         concept["fsrs"] = fsrs_update(concept.get("fsrs", {}), 4, utc_now())
     save_state(path, state)
-    print(json.dumps({
-        "concept_id": concept["id"],
-        "olm_level": concept["olm_level"],
-        "bar": render_bar(concept["olm_level"]),
-        "negotiated_skip": bool(args.passed),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "concept_id": concept["id"],
+                "olm_level": concept["olm_level"],
+                "bar": render_bar(concept["olm_level"]),
+                "negotiated_skip": bool(args.passed),
+            },
+            indent=2,
+        )
+    )
 
 
 def cmd_due(args: argparse.Namespace) -> None:
@@ -276,17 +312,25 @@ def cmd_due(args: argparse.Namespace) -> None:
             continue
         due_dt = datetime.strptime(due_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if due_dt <= now:
-            due_list.append({
-                "id": c["id"],
-                "title": c["title"],
-                "olm_level": c["olm_level"],
-                "retrievability": compute_retrievability(fsrs, now),
-                "lapses": fsrs.get("lapses", 0),
-                "recorded_misconceptions": c.get("recorded_misconceptions", []),
-            })
+            due_list.append(
+                {
+                    "id": c["id"],
+                    "title": c["title"],
+                    "olm_level": c["olm_level"],
+                    "retrievability": compute_retrievability(fsrs, now),
+                    "lapses": fsrs.get("lapses", 0),
+                    "recorded_misconceptions": c.get("recorded_misconceptions", []),
+                }
+            )
     due_list.sort(key=lambda x: (x["retrievability"], -len(x["recorded_misconceptions"])))
     cap = min(2, max(1, args.max_due))
-    print(json.dumps({"due_concepts": due_list[:cap], "total_due": len(due_list)}, indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            {"due_concepts": due_list[:cap], "total_due": len(due_list)},
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 def cmd_export(args: argparse.Namespace) -> None:
@@ -319,7 +363,9 @@ def main() -> None:
     p_init = sub.add_parser("init")
     p_init.add_argument("--repo", required=True)
     p_init.add_argument("--state-dir", default=None)
-    p_init.add_argument("--expertise", choices=["novice", "cross_stack", "senior"], default="novice")
+    p_init.add_argument(
+        "--expertise", choices=["novice", "cross_stack", "senior"], default="novice"
+    )
     p_init.add_argument("--altitude", type=int, choices=[1, 2, 3, 4], default=1)
     p_init.add_argument("--verified-prereqs", default="")
     p_init.add_argument("--missing-prereqs", default="")

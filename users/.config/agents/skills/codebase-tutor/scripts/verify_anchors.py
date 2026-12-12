@@ -30,8 +30,13 @@ def normalize_python_tokens(source: str) -> list[str]:
         gen = tokenize.generate_tokens(io.StringIO(source).readline)
         for tok in gen:
             if tok.type in {
-                tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE,
-                tokenize.INDENT, tokenize.DEDENT, tokenize.ENCODING, tokenize.ENDMARKER,
+                tokenize.COMMENT,
+                tokenize.NL,
+                tokenize.NEWLINE,
+                tokenize.INDENT,
+                tokenize.DEDENT,
+                tokenize.ENCODING,
+                tokenize.ENDMARKER,
             }:
                 continue
             val = tok.string.strip()
@@ -66,16 +71,18 @@ def index_python_file(file_path: Path, rel_path: str) -> list[dict[str, Any]]:
         snippet = "\n".join(lines[start - 1 : end])
         toks = normalize_python_tokens(snippet)
         body_hash, tok_count = hash_tokens(toks)
-        records.append({
-            "path": rel_path,
-            "kind": kind,
-            "qualified_name": qname,
-            "container": container,
-            "start_line": start,
-            "end_line": end,
-            "ast_token_hash": body_hash,
-            "token_count": tok_count,
-        })
+        records.append(
+            {
+                "path": rel_path,
+                "kind": kind,
+                "qualified_name": qname,
+                "container": container,
+                "start_line": start,
+                "end_line": end,
+                "ast_token_hash": body_hash,
+                "token_count": tok_count,
+            }
+        )
 
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -91,7 +98,9 @@ def index_python_file(file_path: Path, rel_path: str) -> list[dict[str, Any]]:
 def build_repo_symbol_index(repo_path: Path) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for p in sorted(repo_path.rglob("*.py")):
-        if any(part in IGNORE_DIRS or part.startswith(".") for part in p.relative_to(repo_path).parts):
+        if any(
+            part in IGNORE_DIRS or part.startswith(".") for part in p.relative_to(repo_path).parts
+        ):
             continue
         if SECRET_RE.search(p.name):
             continue
@@ -145,7 +154,11 @@ def resolve_anchor(anchor: dict[str, Any], index: list[dict[str, Any]]) -> dict[
 
     # Stage 1: same file + same declaration identity
     for rec in index:
-        if rec["path"] == a_path and _kind_matches(a_kind, rec["kind"]) and rec["qualified_name"] == a_qname:
+        if (
+            rec["path"] == a_path
+            and _kind_matches(a_kind, rec["kind"])
+            and rec["qualified_name"] == a_qname
+        ):
             if a_hash is None or rec["ast_token_hash"] == a_hash:
                 return {"status": "fresh", "stage": 1, "matched": rec}
             return {"status": "stale", "stage": 1, "matched": rec}
@@ -191,17 +204,20 @@ def cmd_verify(args: argparse.Namespace) -> None:
         for anchor in concept.get("code_anchors", []):
             res = resolve_anchor(anchor, index)
             qname = anchor.get("qualified_name") or anchor.get("symbol") or ""
-            results.append({
-                "concept_id": concept["id"],
-                "original_anchor": f"{anchor.get('path')}#{qname}",
-                "status": res["status"],
-                "stage": res["stage"],
-                "current_location": (
-                    f"{res['matched']['path']}#{res['matched']['qualified_name']}:"
-                    f"L{res['matched']['start_line']}-L{res['matched']['end_line']}"
-                    if res["matched"] else None
-                ),
-            })
+            results.append(
+                {
+                    "concept_id": concept["id"],
+                    "original_anchor": f"{anchor.get('path')}#{qname}",
+                    "status": res["status"],
+                    "stage": res["stage"],
+                    "current_location": (
+                        f"{res['matched']['path']}#{res['matched']['qualified_name']}:"
+                        f"L{res['matched']['start_line']}-L{res['matched']['end_line']}"
+                        if res["matched"]
+                        else None
+                    ),
+                }
+            )
 
     summary = {
         "total": len(results),

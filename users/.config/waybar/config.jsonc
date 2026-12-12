@@ -3,44 +3,28 @@
 {
     // "height": 32, auto height
     "spacing": 0,
-    "modules-left": [
-        "cpu",
-        "memory",
-        "temperature",
-        "battery",
-        "network",
-        "power-profiles-daemon"
-    ],
-    "modules-center": [
-        "niri/workspaces"
-    ],
-    "modules-right": [
-        "pulseaudio",
-        "backlight",
-        "keyboard-state",
-        "tray",
-        "clock",
-        "custom/power"
-    ],
+    "modules-left": ["cpu", "memory", "temperature", "battery", "network", "power-profiles-daemon"],
+    "modules-center": ["niri/workspaces"],
+    "modules-right": ["pulseaudio", "backlight", "keyboard-state", "tray", "clock", "custom/power"],
     // left start -------------------------------------------------------------
     "cpu": {
         "format": "{usage}% \uf4bc", // nf-oct-cpu
-        "on-click": "gnome-system-monitor"
+        "on-click": "gnome-system-monitor",
     },
     "memory": {
         "format": "{}% \uefc5", // nf-fa-memory
-        "on-click": "missioncenter"
+        "on-click": "missioncenter",
     },
     "temperature": {
         "format": "{temperatureC}°C \uf2c9", // nf-fa-temperature_half
         "tooltip": false,
         "hwmon-path": "/tmp/waybar/coretemp_temp_input",
-        "on-click": "missioncenter"
+        "on-click": "missioncenter",
     },
     "battery": {
         "states": {
             "warning": 30,
-            "critical": 15
+            "critical": 15,
         },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
@@ -52,8 +36,8 @@
             "\uf243", // nf-fa-battery_1
             "\uf242", // nf-fa-battery_2
             "\uf241", // nf-fa-battery_3
-            "\uf240" // nf-fa-battery_4
-        ]
+            "\uf240", // nf-fa-battery_4
+        ],
     },
     "network": {
         "format-wifi": "{essid} ({signalStrength}%) \uf1eb", // nf-fa-wifi
@@ -61,7 +45,7 @@
         "tooltip-format": "{ifname} via {gwaddr} \uf0c1", // nf-fa-link
         "format-linked": "{ifname} (No IP) \uf0c1", // nf-fa-link
         "format-disconnected": "Disconnected \uf071", // nf-fa-warning
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
     },
     "power-profiles-daemon": {
         "format": "{icon}",
@@ -71,17 +55,17 @@
             "default": "\uf06d",
             "performance": "\uf06d", // nf-fa-fire
             "balanced": "\uf24e", // nf-fa-balance_scale
-            "power-saver": "\uf06c" // nf-fa-leaf
-        }
+            "power-saver": "\uf06c", // nf-fa-leaf
+        },
     },
     // left end ---------------------------------------------------------------
     /*
-    */
+     */
     // center start -----------------------------------------------------------
     "niri/workspaces": {},
     // center end -------------------------------------------------------------
     /*
-    */
+     */
     // right start ------------------------------------------------------------
     "pulseaudio": {
         "format": "{volume}% {icon} {format_source}",
@@ -100,31 +84,31 @@
             "default": [
                 "\uf026", // nf-fa-volume_off
                 "\uf027", // nf-fa-volume_low
-                "\uf028" // nf-fa-volume_high
-            ]
+                "\uf028", // nf-fa-volume_high
+            ],
         },
-        "on-click": "pavucontrol"
+        "on-click": "pavucontrol",
     },
     "backlight": {
         "format": "{percent}% {icon}",
         "format-icons": [
             "\udb80\udcde", // nf-md-brightness_5
             "\udb80\udcdf", // nf-md-brightness_6
-            "\udb80\udce0"  // nf-md-brightness_7
+            "\udb80\udce0", // nf-md-brightness_7
         ],
         "on-scroll-up": "brightnessctl set +5%",
-        "on-scroll-down": "brightnessctl set 5%-"
+        "on-scroll-down": "brightnessctl set 5%-",
     },
     "keyboard-state": {
         "capslock": true,
         "format": "{name} {icon}",
         "format-icons": {
             "locked": "\uf023", // nf-fa-lock
-            "unlocked": "\uf09c" // nf-fa-unlock
-        }
+            "unlocked": "\uf09c", // nf-fa-unlock
+        },
     },
     "tray": {
-        "spacing": 8
+        "spacing": 8,
     },
     "clock": {
         "timezone": "Asia/Shanghai",
@@ -134,10 +118,10 @@
             "format": {
                 "months": "<span color='#82AAFF'><b>{}</b></span>",
                 "weekdays": "<span color='#FFCB6B'><b>{}</b></span>",
-                "today": "<span color='#F07178'><b><u>{}</u></b></span>"
-            }
+                "today": "<span color='#F07178'><b><u>{}</u></b></span>",
+            },
         },
-        "format-alt": "{:%Y-%m-%d}"
+        "format-alt": "{:%Y-%m-%d}",
     },
     "custom/power": {
         "format": "\uf313", // nf-linux-nixos
@@ -148,8 +132,8 @@
             "poweroff": "poweroff",
             "reboot": "reboot",
             "suspend": "systemctl suspend",
-            "hibernate": "systemctl hibernate"
-        }
-    }
+            "hibernate": "systemctl hibernate",
+        },
+    },
     // right end --------------------------------------------------------------
 }

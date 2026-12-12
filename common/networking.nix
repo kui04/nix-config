@@ -1,31 +1,31 @@
 {
-  pkgs,
-  config,
-  hostname,
-  ...
+    pkgs,
+    config,
+    hostname,
+    ...
 }:
 {
-  config = {
-    # networking
-    networking.firewall.enable = true;
-    networking.hostName = hostname;
-    networking.networkmanager.enable = true;
-    networking.firewall.trustedInterfaces = [ "tailscale0" ];
-    networking.firewall.allowedTCPPorts = [
-      22 # OpenSSH
-      4096 # OpenCode
-      8192 # Just for fun
-    ];
-    networking.firewall.allowedUDPPorts = [
-      config.services.tailscale.port # Tailscale
-      53 # DNS
-      67 # DHCP server
-    ];
+    config = {
+        # networking
+        networking.firewall.enable = true;
+        networking.hostName = hostname;
+        networking.networkmanager.enable = true;
+        networking.firewall.trustedInterfaces = [ "tailscale0" ];
+        networking.firewall.allowedTCPPorts = [
+            22 # OpenSSH
+            4096 # OpenCode
+            8192 # Just for fun
+        ];
+        networking.firewall.allowedUDPPorts = [
+            config.services.tailscale.port # Tailscale
+            53 # DNS
+            67 # DHCP server
+        ];
 
-    # bluetooth
-    hardware.bluetooth.enable = true;
+        # bluetooth
+        hardware.bluetooth.enable = true;
 
-    # tailscale
-    services.tailscale.enable = true;
-  };
+        # tailscale
+        services.tailscale.enable = true;
+    };
 }

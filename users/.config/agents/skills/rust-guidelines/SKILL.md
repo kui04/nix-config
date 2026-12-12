@@ -1,42 +1,48 @@
 ---
 name: rust-guidelines
 description: >-
-  Write, review, refactor, and design Rust code. Applies Microsoft's Pragmatic Rust Guidelines as a pick-what-fits
-  checklist with on-demand rule references. Use whenever the work touches Rust: writing or reviewing code, refactoring,
-  API and error design, debugging panics or unsafe code, performance tuning, async, macros, FFI, rustdoc, Cargo
-  workspaces - even when the user never mentions guidelines, review, or style. Also when the user asks to "make this
-  idiomatic", "review my PR", or "is this safe". Not for non-Rust code.
+    Write, review, refactor, and design Rust code. Applies Microsoft's Pragmatic Rust Guidelines as
+    a pick-what-fits checklist with on-demand rule references. Use whenever the work touches Rust:
+    writing or reviewing code, refactoring, API and error design, debugging panics or unsafe code,
+    performance tuning, async, macros, FFI, rustdoc, Cargo workspaces - even when the user never
+    mentions guidelines, review, or style. Also when the user asks to "make this idiomatic", "review
+    my PR", or "is this safe". Not for non-Rust code.
 ---
 
 # Rust Guidelines
 
 Agent version of Microsoft's Pragmatic Rust Guidelines. Built from `src/guidelines/` of
-https://github.com/microsoft/rust-guidelines (commit `19723b3`, retrieved 2026-10-06). To see upstream changes since,
-diff `src/guidelines/` in that repo against a newer commit.
+https://github.com/microsoft/rust-guidelines (commit `19723b3`, retrieved 2026-10-06). To see
+upstream changes since, diff `src/guidelines/` in that repo against a newer commit.
 
-The full text (90 guidelines) is split by topic into `references/`. This file is the router and the master checklist:
-work through the checklist on every Rust task, then load only the reference files the task needs. Do not read all
-references at once.
+The full text (90 guidelines) is split by topic into `references/`. This file is the router and the
+master checklist: work through the checklist on every Rust task, then load only the reference files
+the task needs. Do not read all references at once.
 
 ## Usage
 
 1. Classify the task: write code, review code, API design, refactor, docs, performance, FFI, macros.
-2. Work through the checklist below. Pick the groups that match the task; Universal applies to almost every change.
-3. For each relevant item, judge the code against its one-line title. Read the full guideline only when the title is not
-   enough to act on: open the group's reference file and search for the `M-ID`.
-4. In output, cite the `M-ID` of each guideline you applied or found violated, so the user can look it up.
+2. Work through the checklist below. Pick the groups that match the task; Universal applies to
+   almost every change.
+3. For each relevant item, judge the code against its one-line title. Read the full guideline only
+   when the title is not enough to act on: open the group's reference file and search for the
+   `M-ID`.
+4. In output, cite the `M-ID` of each guideline you applied or found violated, so the user can look
+   it up.
 
-Guideline sections in reference files start with `## Title (M-ID) { #M-ID }`, so an `M-ID` search lands on the exact
-section.
+Guideline sections in reference files start with `## Title (M-ID) { #M-ID }`, so an `M-ID` search
+lands on the exact section.
 
 ## Checklist
 
-Verbatim from the upstream checklist. Pick the groups that match the task; Universal applies to almost every change. For
-the full rule, rationale, and examples, open the group reference file and search for the `M-ID`.
+Verbatim from the upstream checklist. Pick the groups that match the task; Universal applies to
+almost every change. For the full rule, rationale, and examples, open the group reference file and
+search for the `M-ID`.
 
 ### Universal (`references/universal.md`)
 
-Baseline for almost every change: naming, lint hygiene, logging, public trait impls, static verification.
+Baseline for almost every change: naming, lint hygiene, logging, public trait impls, static
+verification.
 
 - [ ] Follow the upstream guidelines ([M-UPSTREAM-GUIDELINES])
 - [ ] Use static verification ([M-STATIC-VERIFICATION])
@@ -209,12 +215,14 @@ API and documentation shape that makes AI assistance on the code base effective.
 
 ## Gotchas
 
-- This skill deploys to a read-only location. Never modify its files; report needed fixes to the user.
-- Reference code blocks are marked `rust,ignore`. They are illustrative and often do not compile (bodies written as
-  `...`, imports omitted). Copy the shape, not the text.
+- This skill deploys to a read-only location. Never modify its files; report needed fixes to the
+  user.
+- Reference code blocks are marked `rust,ignore`. They are illustrative and often do not compile
+  (bodies written as `...`, imports omitted). Copy the shape, not the text.
 - `M-*` IDs are stable keys. To find a rule fast, grep `references/` for the ID instead of browsing.
-- `<why>` tags in reference files are the guideline's rationale, not HTML to render. Read them before relaxing a rule;
-  they show what trade-off the rule buys.
-- Where the user's own conventions conflict with a guideline, the user's conventions win. Say which `M-ID` you skipped
-  and why.
-- The upstream book has more chapters (FAQ, changelog, safety). This skill covers the guideline corpus only.
+- `<why>` tags in reference files are the guideline's rationale, not HTML to render. Read them
+  before relaxing a rule; they show what trade-off the rule buys.
+- Where the user's own conventions conflict with a guideline, the user's conventions win. Say which
+  `M-ID` you skipped and why.
+- The upstream book has more chapters (FAQ, changelog, safety). This skill covers the guideline
+  corpus only.

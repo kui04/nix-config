@@ -1,6 +1,7 @@
 # Diagnostic Tools & Git Forensics Reference
 
-Load this reference in Step 2 to prioritize targets with Git history and run language-appropriate static analysis tools.
+Load this reference in Step 2 to prioritize targets with Git history and run language-appropriate
+static analysis tools.
 
 ---
 
@@ -8,15 +9,15 @@ Load this reference in Step 2 to prioritize targets with Git history and run lan
 
 Never install external CLI tools silently. Before invoking any optional tool below:
 
-1. Check if it is already available (`command -v <tool>`, or project-local runner such as `./node_modules/.bin/<tool>`,
-   `cargo <subcmd> --version`, `uv run <tool> --version`).
-2. If the tool is **not** installed and would materially improve accuracy for the current task (for example `knip` in a
-   large TypeScript repo or `jscpd` in a multi-file sweep):
-   - Explain in one sentence what the tool detects and why it helps here.
-   - Ask the user whether they want to add/install it (using their project's package manager or environment tooling) OR
-     continue with built-in compiler/linter checks plus manual analysis.
-3. If the user declines or wants zero setup, fall back cleanly to built-in compiler warnings, linters, and manual
-   entry-point/symbol inspection.
+1. Check if it is already available (`command -v <tool>`, or project-local runner such as
+   `./node_modules/.bin/<tool>`, `cargo <subcmd> --version`, `uv run <tool> --version`).
+2. If the tool is **not** installed and would materially improve accuracy for the current task (for
+   example `knip` in a large TypeScript repo or `jscpd` in a multi-file sweep):
+    - Explain in one sentence what the tool detects and why it helps here.
+    - Ask the user whether they want to add/install it (using their project's package manager or
+      environment tooling) OR continue with built-in compiler/linter checks plus manual analysis.
+3. If the user declines or wants zero setup, fall back cleanly to built-in compiler warnings,
+   linters, and manual entry-point/symbol inspection.
 
 ---
 
@@ -42,13 +43,14 @@ git log --since="90 days ago" --name-only --pretty=format: \
   | sort | uniq -c | sort -rn | head -n 15
 ```
 
-Combine churn with file size (`wc -l`) or complexity to spot true **hotspots** (high churn x high complexity). Ignore
-complex legacy files that never change unless the user explicitly requested a full-repo sweep.
+Combine churn with file size (`wc -l`) or complexity to spot true **hotspots** (high churn x high
+complexity). Ignore complex legacy files that never change unless the user explicitly requested a
+full-repo sweep.
 
 ### Change coupling (files that repeatedly change together)
 
-When a hotspot file is found, check which other files frequently appear in the same commits—this often exposes hidden
-copy-paste clones or broken module boundaries:
+When a hotspot file is found, check which other files frequently appear in the same commits—this
+often exposes hidden copy-paste clones or broken module boundaries:
 
 ```bash
 git log -n 50 --pretty=format: --name-only -- <hotspot-file> \
@@ -113,11 +115,12 @@ git log -n 50 --pretty=format: --name-only -- <hotspot-file> \
 
 ## 5. Interpreting Tool Output Safely
 
-1. **Cross-check entry points before trusting dead-code reports:** if `knip`, `vulture`, or `deadcode` flags a file or
-   function that is invoked via CLI config, framework file-based routing, reflection, or Nix/Makefile scripts, classify
-   it as **Tier 3** or exclude it—do not blindly delete.
-2. **Use a ratchet baseline:** on legacy repositories with large pre-existing debt, record the current warning/clone
-   count as a baseline and ensure every refactor pass strictly reduces or holds that number without blocking on
-   unrelated legacy files.
-3. **Never let tool noise bloat the plan:** filter findings for high signal and concrete actionability before presenting
-   Step 4's confirmation table.
+1. **Cross-check entry points before trusting dead-code reports:** if `knip`, `vulture`, or
+   `deadcode` flags a file or function that is invoked via CLI config, framework file-based routing,
+   reflection, or Nix/Makefile scripts, classify it as **Tier 3** or exclude it—do not blindly
+   delete.
+2. **Use a ratchet baseline:** on legacy repositories with large pre-existing debt, record the
+   current warning/clone count as a baseline and ensure every refactor pass strictly reduces or
+   holds that number without blocking on unrelated legacy files.
+3. **Never let tool noise bloat the plan:** filter findings for high signal and concrete
+   actionability before presenting Step 4's confirmation table.

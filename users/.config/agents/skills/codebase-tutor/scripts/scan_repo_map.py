@@ -20,8 +20,20 @@ from pathlib import Path
 from typing import Any
 
 IGNORE_DIRS = {
-    ".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build",
-    ".next", ".nuxt", "target", ".idea", ".vscode", ".pytest_cache", ".mypy_cache",
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    ".next",
+    ".nuxt",
+    "target",
+    ".idea",
+    ".vscode",
+    ".pytest_cache",
+    ".mypy_cache",
 }
 SECRET_PATTERNS = (
     re.compile(r"^\.env(\..+)?$", re.IGNORECASE),
@@ -35,8 +47,12 @@ JS_TS_DEF_RE = re.compile(
     r"^\s*(?:export\s+)?(?:async\s+)?(?:class|function|interface|type)\s+([A-Za-z_][A-Za-z0-9_]*)",
     re.MULTILINE,
 )
-GO_DEF_RE = re.compile(r"^\s*(?:func\s+(?:\([^)]+\)\s*)?|type\s+)([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE)
-RUST_DEF_RE = re.compile(r"^\s*(?:pub\s+)?(?:async\s+)?(?:fn|struct|enum|trait)\s+([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE)
+GO_DEF_RE = re.compile(
+    r"^\s*(?:func\s+(?:\([^)]+\)\s*)?|type\s+)([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE
+)
+RUST_DEF_RE = re.compile(
+    r"^\s*(?:pub\s+)?(?:async\s+)?(?:fn|struct|enum|trait)\s+([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE
+)
 
 
 def is_secret_file(name: str) -> bool:
@@ -58,38 +74,48 @@ def extract_python_symbols(content: str) -> tuple[list[dict[str, Any]], list[str
         elif isinstance(node, ast.ImportFrom) and node.module:
             imports.append(node.module)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            symbols.append({
-                "kind": "function",
-                "name": node.name,
-                "start_line": node.lineno,
-                "end_line": getattr(node, "end_lineno", node.lineno),
-            })
+            symbols.append(
+                {
+                    "kind": "function",
+                    "name": node.name,
+                    "start_line": node.lineno,
+                    "end_line": getattr(node, "end_lineno", node.lineno),
+                }
+            )
         elif isinstance(node, ast.ClassDef):
-            symbols.append({
-                "kind": "class",
-                "name": node.name,
-                "start_line": node.lineno,
-                "end_line": getattr(node, "end_lineno", node.lineno),
-            })
+            symbols.append(
+                {
+                    "kind": "class",
+                    "name": node.name,
+                    "start_line": node.lineno,
+                    "end_line": getattr(node, "end_lineno", node.lineno),
+                }
+            )
             for item in node.body:
                 if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    symbols.append({
-                        "kind": "method",
-                        "name": f"{node.name}.{item.name}",
-                        "start_line": item.lineno,
-                        "end_line": getattr(item, "end_lineno", item.lineno),
-                    })
+                    symbols.append(
+                        {
+                            "kind": "method",
+                            "name": f"{node.name}.{item.name}",
+                            "start_line": item.lineno,
+                            "end_line": getattr(item, "end_lineno", item.lineno),
+                        }
+                    )
     return symbols, imports
 
 
 def extract_regex_symbols(content: str, ext: str) -> list[dict[str, Any]]:
-    pat = JS_TS_DEF_RE if ext in {".ts", ".tsx", ".js", ".jsx"} else (
-        GO_DEF_RE if ext == ".go" else (RUST_DEF_RE if ext == ".rs" else JS_TS_DEF_RE)
+    pat = (
+        JS_TS_DEF_RE
+        if ext in {".ts", ".tsx", ".js", ".jsx"}
+        else (GO_DEF_RE if ext == ".go" else (RUST_DEF_RE if ext == ".rs" else JS_TS_DEF_RE))
     )
     symbols = []
     for m in pat.finditer(content):
         line_no = content.count("\n", 0, m.start()) + 1
-        symbols.append({"kind": "symbol", "name": m.group(1), "start_line": line_no, "end_line": line_no})
+        symbols.append(
+            {"kind": "symbol", "name": m.group(1), "start_line": line_no, "end_line": line_no}
+        )
     return symbols
 
 
@@ -124,7 +150,9 @@ def scan_repo(repo_path: Path, depth_cap: int, file_cap: int, byte_cap: int) -> 
                     continue
                 if depth + 1 > depth_cap:
                     truncated = True
-                    open_questions.append(f"Directory '{rel}/' exceeded depth_cap={depth_cap}; unread.")
+                    open_questions.append(
+                        f"Directory '{rel}/' exceeded depth_cap={depth_cap}; unread."
+                    )
                     continue
                 queue.append((entry, depth + 1))
                 continue
@@ -153,7 +181,9 @@ def scan_repo(repo_path: Path, depth_cap: int, file_cap: int, byte_cap: int) -> 
 
             if bytes_read + size > byte_cap:
                 truncated = True
-                open_questions.append(f"File '{rel}' ({size} bytes) skipped due to byte_cap={byte_cap}; unread.")
+                open_questions.append(
+                    f"File '{rel}' ({size} bytes) skipped due to byte_cap={byte_cap}; unread."
+                )
                 continue
 
             try:
@@ -175,13 +205,15 @@ def scan_repo(repo_path: Path, depth_cap: int, file_cap: int, byte_cap: int) -> 
                 symbols = extract_regex_symbols(text, ext)
 
             all_imports_by_file[rel] = imports
-            files_scanned.append({
-                "path": rel,
-                "lines": text.count("\n") + 1,
-                "bytes": size,
-                "is_test": is_test,
-                "symbols": symbols,
-            })
+            files_scanned.append(
+                {
+                    "path": rel,
+                    "lines": text.count("\n") + 1,
+                    "bytes": size,
+                    "is_test": is_test,
+                    "symbols": symbols,
+                }
+            )
 
     # Compute simple inbound reference centrality across scanned files
     module_index: dict[str, str] = {}
@@ -205,8 +237,10 @@ def scan_repo(repo_path: Path, depth_cap: int, file_cap: int, byte_cap: int) -> 
     )
 
     entry_candidates = [
-        f["path"] for f in files_scanned
-        if not f["is_test"] and Path(f["path"]).stem in {"app", "main", "index", "server", "cli", "gateway"}
+        f["path"]
+        for f in files_scanned
+        if not f["is_test"]
+        and Path(f["path"]).stem in {"app", "main", "index", "server", "cli", "gateway"}
     ]
 
     return {

@@ -1,7 +1,8 @@
 # Cutting an AGENTS.md
 
-Read this when a draft looks complete but reads long, or when an existing file needs a rewrite. It shows what a cut
-removes, why the removed lines were worthless, and where the surviving facts come from.
+Read this when a draft looks complete but reads long, or when an existing file needs a rewrite. It
+shows what a cut removes, why the removed lines were worthless, and where the surviving facts come
+from.
 
 ## One rewrite
 
@@ -55,11 +56,12 @@ After, 7 lines:
 # AGENTS.md
 
 - Use `pnpm`, not `npm` or `yarn`. The lockfile and the workspace filters depend on it.
-- `packages/client/` is generated. Change `schemas/openapi.yaml`, then run `pnpm generate:client`. CI fails when the two
-  disagree.
-- Frontend tests: `pnpm --filter web test`. API tests: `pnpm --filter api pytest`. Run the affected one while you work,
-  both before you finish.
-- `apps/web/src/legacy/` is still served but must not be copied: new screens go in `apps/web/src/screens/`.
+- `packages/client/` is generated. Change `schemas/openapi.yaml`, then run `pnpm generate:client`.
+  CI fails when the two disagree.
+- Frontend tests: `pnpm --filter web test`. API tests: `pnpm --filter api pytest`. Run the affected
+  one while you work, both before you finish.
+- `apps/web/src/legacy/` is still served but must not be copied: new screens go in
+  `apps/web/src/screens/`.
 - Deploys run from `main` through CI. Do not tag or publish from a workstation.
 ```
 
@@ -74,9 +76,9 @@ What the cut removed, and why:
 | "Never commit secrets", "no force-push" | The model already holds these; the harness blocks most of them.                  |
 | "Ask before adding dependencies"        | Too broad to act on. Name the dependency rule that this project has, or drop it. |
 
-What the cut added, and where it came from: the package manager (the lockfile), the generated client and its check (the
-generation script and CI), the per-app test commands (the workspace scripts), the legacy directory (a code comment and
-`git log`), the deploy path (the CI workflow).
+What the cut added, and where it came from: the package manager (the lockfile), the generated client
+and its check (the generation script and CI), the per-app test commands (the workspace scripts), the
+legacy directory (a code comment and `git log`), the deploy path (the CI workflow).
 
 ## Vague lines, usable lines
 
@@ -90,13 +92,15 @@ generation script and CI), the per-app test commands (the workspace scripts), th
 
 ## Two sizes that work
 
-A root file for a repository whose default commands are wrong. Five lines is enough when the repository is small:
+A root file for a repository whose default commands are wrong. Five lines is enough when the
+repository is small:
 
 ```markdown
 # AGENTS.md
 
 - Run `make test`, not `python -m pytest`: the target sets `PYTHONPATH=src`.
-- `src/app/_schema.py` is generated from `schema/api.json` by `make gen`. `make gen-check` fails on drift.
+- `src/app/_schema.py` is generated from `schema/api.json` by `make gen`. `make gen-check` fails on
+  drift.
 - Run `make ci` before you finish; it repeats what the merge gate runs.
 ```
 
