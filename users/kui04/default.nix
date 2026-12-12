@@ -10,12 +10,13 @@ let
 in
 {
   imports = [
-    ../.shared/flatpak.nix
+    ../.shared/agents
     ../.shared/fcitx5.nix
+    ../.shared/flatpak.nix
     ../.shared/foot.nix
     ../.shared/niri.nix
     ../.shared/stylix.nix
-    ../.shared/agents
+    ../.shared/zed.nix
   ];
 
   home = {
