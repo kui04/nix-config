@@ -1,20 +1,21 @@
 # nixpkgs-unstable packages antigravity-hub, the "Antigravity App" from
-# https://antigravity.google/download, but pins an older release. Its download
-# URL embeds a build id next to the version, so the override sets both and
-# replaces the source; the rest of the nixpkgs recipe is reused unchanged.
+# https://antigravity.google/download, but pins a newer release than
+# nixpkgs-unstable currently carries. Its download URL embeds a build id
+# next to the version, so the override sets both and replaces the source;
+# the rest of the nixpkgs recipe is reused unchanged.
 final: prev:
 let
-    version = "2.38.0";
-    buildId = "6251994718011392";
+    version = "2.40.0";
+    buildId = "5902526466359296";
 
     sources = {
         x86_64-linux = {
             platform = "linux-x64";
-            hash = "sha256-CdPVY8JUMvxkq1ElFIWKvrQ8CwU1Bw4P8W5y2gerxck=";
+            hash = "sha256-iCzApTnHA6fFaK99V5dctm5Jd98ZhDqQsAWIKf62hmo=";
         };
         aarch64-linux = {
             platform = "linux-arm";
-            hash = "sha256-Y+yrY7QvaALCzlESlqiah0wDAJNU/d8X3QgMQWVfDMI=";
+            hash = "sha256-7WoJQaGTuSJ8QKm4lfM5PsCMRYiCYu0c1asGN322QFQ=";
         };
     };
 

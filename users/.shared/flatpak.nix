@@ -7,18 +7,6 @@ let
     homeDirectory = config.home.homeDirectory;
 in
 {
-    home.file = {
-        # flatpak font/icon fixes
-        # ".local/share/fonts".source = mkOutOfStoreSymlink "/run/current-system/sw/share/X11/fonts";
-        # ".icons".source = "${pkgs.bibata-cursors}/share/icons";
-    };
-
-    # temporarily fix nix-flatpak icon issue
-    xdg.systemDirs.data = [
-        "/var/lib/flatpak/exports/share"
-        "${homeDirectory}/.local/share/flatpak/exports/share"
-    ];
-
     # flatpak shared settings
     services.flatpak.update.auto.enable = false;
     services.flatpak.uninstallUnmanaged = true;
@@ -30,6 +18,10 @@ in
                     # fix flaptak fonts issue
                     "${homeDirectory}/.local/share/fonts:ro"
                     "${homeDirectory}/.icons:ro"
+                    # Export the directory, not ~/.themes/<theme>. The entries in ~/.themes are
+                    # Home Manager symlinks. Flatpak copies such a symlink to disk in an app that
+                    # persists $HOME (Steam), and the copy is stale after the next rebuild.
+                    "${homeDirectory}/.themes:ro"
                     "/nix/store:ro"
                     "/run/current-system/sw/share/X11/fonts:ro"
                     "${pkgs.bibata-cursors}/share/icons:ro"
