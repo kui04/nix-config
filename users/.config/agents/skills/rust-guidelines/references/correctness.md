@@ -216,7 +216,7 @@ fn divide_by_fast(x: u32, y: u32) -> u32 { ... }
 
 // Here, passing an invalid URI is not a contract violation.
 // Since parsing is inherently fallible, a Result must be returned.
-fn parse_uri(s: &str) -> Result<Uri, ParseError> { };
+fn parse_uri(s: &str) -> Result<Uri, ParseError> { ... }
 
 ```
 
@@ -275,6 +275,9 @@ indefinitely, but to allow all other requests to gracefully finish.
 When code panics intentionally (via `panic!`, `assert!`, `unreachable!`, `todo!`, or similar), a
 message must be present to clearly state what went wrong and, where applicable, include relevant
 values.
+
+Use `expect("reason")` instead of `unwrap()` so the panic message explains why an `Option` should
+contain a value or a `Result` should succeed.
 
 ```rust,ignore
 // Bad, the panic gives the developer little to act on.

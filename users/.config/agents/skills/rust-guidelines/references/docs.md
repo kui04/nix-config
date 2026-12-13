@@ -36,13 +36,13 @@ As a rule of thumb, the first sentence should not exceed **15 words**.
 <why>easy API docs navigation.</why>
 
 Any public library module must have `//!` module documentation, and the first sentence must follow
-[M-DOC-FIRST-SENTENCE].
+[M-FIRST-DOC-SENTENCE].
 
 ```rust,edition2021,ignore
 pub mod ffi {
     //! Contains FFI abstractions.
 
-    pub struct String {};
+    pub struct String {}
 }
 ```
 
@@ -66,7 +66,7 @@ Great examples include:
 This does not mean every module should contain all of these items. But if there is something to say
 about the interaction of the contained types, their module documentation is the right place.
 
-[M-DOC-FIRST-SENTENCE]: #M-DOC-FIRST-SENTENCE
+[M-FIRST-DOC-SENTENCE]: #M-FIRST-DOC-SENTENCE
 
 ## Documentation has canonical sections (M-CANONICAL-DOCS) { #M-CANONICAL-DOCS }
 

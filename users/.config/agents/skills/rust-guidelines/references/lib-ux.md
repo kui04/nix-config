@@ -75,7 +75,7 @@ be free to do so.
 
 <why>low cognitive load and ergonomic APIs.</why>
 
-As a specialization of [M-ABSTRACTIONS-DONT-NEST], generic wrappers and smart pointers like `Rc<T>`,
+As a specialization of [M-SIMPLE-ABSTRACTIONS], generic wrappers and smart pointers like `Rc<T>`,
 `Arc<T>`, `Box<T>`, or `RefCell<T>` should be avoided in public APIs.
 
 From a user perspective these are mostly implementation details, and introduce infectious complexity
@@ -102,7 +102,7 @@ Smart pointers in APIs are acceptable when:
 - The smart pointer, based on benchmarks, significantly improves performance and the complexity is
   justified.
 
-[M-ABSTRACTIONS-DONT-NEST]: #M-ABSTRACTIONS-DONT-NEST
+[M-SIMPLE-ABSTRACTIONS]: #M-SIMPLE-ABSTRACTIONS
 
 ## Prefer types over generics, generics over dyn traits (M-DI-HIERARCHY) { #M-DI-HIERARCHY }
 
@@ -144,7 +144,7 @@ relatively narrow, e.g., `StoreObject`, `LoadObject`. If eventually a single tra
 should be made a subtrait, e.g., `trait DataAccess: StoreObject + LoadObject {}`.
 
 Code working with these traits should ideally accept them as generic type parameters as long as
-their use does not contribute to significant nesting (compare [M-ABSTRACTIONS-DONT-NEST]).
+their use does not contribute to significant nesting (compare [M-SIMPLE-ABSTRACTIONS]).
 
 ```rust,ignore
 // Good, generic does not have infectious impact, uses only most specific trait
@@ -195,7 +195,7 @@ async fn read_database(x: &DataAccess) { ... }
 [M-AVOID-WRAPPERS]: #M-AVOID-WRAPPERS
 [M-MOCKABLE-SYSCALLS]:
     https://microsoft.github.io/rust-guidelines/guidelines/libs/resilience/#M-MOCKABLE-SYSCALLS
-[M-ABSTRACTIONS-DONT-NEST]: #M-ABSTRACTIONS-DONT-NEST
+[M-SIMPLE-ABSTRACTIONS]: #M-SIMPLE-ABSTRACTIONS
 
 ## Errors are canonical structs (M-ERRORS-CANONICAL-STRUCTS) { #M-ERRORS-CANONICAL-STRUCTS }
 
@@ -508,7 +508,7 @@ this guideline, also check if [C-NEWTYPE] is applicable:
 ```rust, ignore
 # struct Deposit;
 # struct Account;
-# struct Currency
+# struct Currency;
 impl Deposit {
     // Better, signature cleaner
     pub fn new(account: Account, amount: Currency) -> Self { }
@@ -557,6 +557,7 @@ impl ServiceA {
         // If we only need to access `common` from `new` we don't have
         // to store it. Otherwise, make a clone we store in `Self`.
         let common = common.clone();
+        Self { common }
     }
 }
 ```
@@ -569,13 +570,13 @@ should follow the `Arc<Inner>` pattern:
 struct ServiceCommonInner {}
 
 #[derive(Clone)]
-pub ServiceCommon {
+pub struct ServiceCommon {
     inner: Arc<ServiceCommonInner>
 }
 
 impl ServiceCommon {
-    pub fn new() {
-        Self { inner: Arc::new(ServiceCommonInner::new()) }
+    pub fn new() -> Self {
+        Self { inner: Arc::new(ServiceCommonInner {}) }
     }
 
     // Method forwards ...
@@ -624,7 +625,7 @@ impl HttpClient {
 // Forward calls to inherent impls. `HttpClient` can be used
 impl Download for HttpClient {
     fn download_file(&self, url: impl AsRef<str>) {
-        Self::download_file(self, url)
+        self.download_file(url)
     }
 }
 ```

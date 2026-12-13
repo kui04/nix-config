@@ -12,8 +12,10 @@ description: >-
 # Rust Guidelines
 
 Agent version of Microsoft's Pragmatic Rust Guidelines. Built from `src/guidelines/` of
-https://github.com/microsoft/rust-guidelines (commit `19723b3`, retrieved 2026-10-06). To see
-upstream changes since, diff `src/guidelines/` in that repo against a newer commit.
+https://github.com/microsoft/rust-guidelines (commit `28f8306`; upstream `agents/all.txt` generated
+2026-11-30, fetched 2026-12-13). To see upstream changes since, diff `src/guidelines/` in that repo
+against a newer commit. Upstream no longer commits `src/agents/all.txt`; fetch it from the published
+site or regenerate it with `scripts/agents_summary.sh`.
 
 The full text (90 guidelines) is split by topic into `references/`. This file is the router and the
 master checklist: work through the checklist on every Rust task, then load only the reference files
