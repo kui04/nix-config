@@ -11,6 +11,7 @@ let
 in
 {
     imports = [
+        ../.shared/containers.nix
         ../.shared/agents
         ../.shared/fcitx5.nix
         ../.shared/flatpak.nix

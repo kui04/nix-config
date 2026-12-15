@@ -88,7 +88,6 @@
         extraGroups = [
             "networkmanager"
             "wheel"
-            "docker"
             "libvirtd"
         ];
     };
@@ -128,10 +127,10 @@
         "zswap.pool=zsmalloc" # zswap backend to use
     ];
 
-    # docker
-    virtualisation.docker.enable = true;
+    # podman
+    virtualisation.podman.enable = true;
 
-    # nvidia-container-toolkit for GPU passthrough in docker
+    # nvidia-container-toolkit for GPU passthrough in containers
     hardware.nvidia-container-toolkit.enable = true;
 
     # libvirtd

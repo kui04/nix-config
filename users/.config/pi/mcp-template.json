@@ -10,6 +10,23 @@
                 "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
             }
         },
+        "excalidraw": {
+            "command": "podman",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "--network",
+                "container:excalidraw-canvas",
+                "-e",
+                "EXPRESS_SERVER_URL=http://127.0.0.1:3000",
+                "-e",
+                "ENABLE_CANVAS_SYNC=true",
+                "ghcr.io/yctimlin/mcp_excalidraw@sha256:9925c340e8a5068e1c686221cb12fed54ead538b1da474e3759555b02f071550"
+            ],
+            "description": "Create and refine Excalidraw diagrams for architecture and DDD modeling",
+            "enabled": false
+        },
         "github": {
             "url": "https://api.githubcopilot.com/mcp/",
             "headers": {
