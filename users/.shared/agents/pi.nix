@@ -20,7 +20,6 @@ let
                 pkgs.ripgrep
                 pkgs.fd
                 pkgs.jq
-                pkgs.unstable.rtk
                 pkgs.unstable.codegraph
             ]
         }:$PATH"

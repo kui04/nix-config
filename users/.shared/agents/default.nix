@@ -20,7 +20,6 @@ in
         ripgrep
         unstable.agent-browser
         unstable.codegraph
-        unstable.rtk
     ];
 
     # agent-browser keeps its data under ~/.agent-browser. The config moves the
