@@ -10,7 +10,7 @@ let
 in
 {
     imports = [
-        ./agy.nix
+        ./opencode.nix
         ./pi.nix
     ];
 

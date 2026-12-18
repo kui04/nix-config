@@ -24,8 +24,9 @@
         # chinese fonts from windows iso
         chinese-fonts.url = "github:brsvh/chinese-fonts-overlay/main";
 
-        # ai coding agents and development tools
-        llm-agents.url = "github:numtide/llm-agents.nix";
+        # ai coding agents
+        pi.url = "github:earendil-works/pi";
+        opencode.url = "github:anomalyco/opencode";
 
         # declarative git hook management
         git-hooks.url = "github:cachix/git-hooks.nix";

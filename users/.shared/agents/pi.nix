@@ -1,4 +1,5 @@
 {
+    inputs,
     lib,
     pkgs,
     ...
@@ -7,6 +8,8 @@ let
     config = ../../.config/pi;
     sharedSkills = import ./skills.nix { inherit pkgs; };
     sharedSystemPrompt = ../../.config/agents/SYSTEM.md;
+
+    piPackage = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi;
 
     pi = pkgs.writeShellScriptBin "pi" ''
         export PATH="${
@@ -46,7 +49,7 @@ let
           rm "$tmp"
         fi
 
-        exec ${lib.getExe pkgs.llm-agents.pi} "$@"
+        exec ${lib.getExe piPackage} "$@"
     '';
 in
 {

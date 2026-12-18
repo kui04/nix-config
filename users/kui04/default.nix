@@ -33,7 +33,6 @@ in
             ffmpeg-full
             gh
             gnome-system-monitor
-            llm-agents.opencode
             lm_sensors
             mission-center
             qemu
