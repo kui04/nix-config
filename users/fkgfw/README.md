@@ -84,7 +84,7 @@ shred -u /root/client-configs.txt
 
 ```sh
 export USER=root
-nix run github:nix-community/home-manager/release-26.05 -- switch -b backup \
+nix run github:nix-community/home-manager/release-26.11 -- switch -b backup \
   --flake path:/root/.nix-config#fkgfw
 ```
 

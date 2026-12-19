@@ -102,10 +102,10 @@
     '';
 
     # systemd
-    systemd.user.extraConfig = ''
-        DefaultTimeoutStartSec=30s
-        DefaultTimeoutStopSec=30s
-    '';
+    systemd.user.settings.Manager = {
+        DefaultTimeoutStartSec = "30s";
+        DefaultTimeoutStopSec = "30s";
+    };
 
     # zswap
     swapDevices = [
@@ -116,7 +116,6 @@
         }
     ];
     # this is needed for zswap lz4 algorithm
-    boot.initrd.systemd.enable = true;
     boot.initrd.kernelModules = [ "lz4" ];
     boot.kernelParams = [
         "zswap.enabled=1" # enables zswap

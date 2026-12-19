@@ -12,6 +12,8 @@
         type = "fcitx5";
         enable = true;
         fcitx5.waylandFrontend = true;
+        # niri already starts fcitx5 via xdg autostart (org.fcitx.Fcitx5.desktop), so disable the systemd unit to avoid a duplicate launch
+        fcitx5.systemd.enable = false;
 
         fcitx5.addons = with pkgs; [
             fcitx5-gtk

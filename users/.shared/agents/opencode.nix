@@ -12,8 +12,8 @@ let
     # https://github.com/anomalyco/opencode/issues/72368
     opencodeDesktop = opencodePackages.desktop.override {
         desktopHashes = lib.recursiveUpdate opencodeDesktopHashes {
-            cargoGit."https://github.com/anomalyco/rune#959f2f0f07448ce17909e0764108e4d03262babb" =
-                "sha256-sozDIvjhErNeA2sEScrFUKYMuOSiZWUcrLMBiTX8jr4=";
+            cargoGit."https://github.com/anomalyco/rune#8a0a7bd74a68ae85f100450e9be3883fde8e5bce" =
+                "sha256-bhk92u2+2DYygGqymh94vvA5492/+S/P9pKYQAIaQEI=";
         };
     };
     sharedSkills = import ./skills.nix { inherit pkgs; };

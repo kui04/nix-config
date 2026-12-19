@@ -31,6 +31,7 @@ let
                     print-width = 100;
                     prose-wrap = "always";
                     tab-width = 4;
+                    trailing-comma = "none";
                 };
             };
 
