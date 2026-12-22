@@ -85,7 +85,7 @@ in
         reboot-to-win = "systemctl reboot --boot-loader-entry=auto-windows";
         z = "zellij";
         # nixos-rebuild commands (flake)
-        ug = "sudo nixos-rebuild switch --flake ~/.nix-config#thinkbook && flatpak --user update";
+        ug = "sudo nixos-rebuild switch --flake ~/.nix-config#thinkbook";
         up = "sudo nix flake update --flake ~/.nix-config";
         ut = "sudo nixos-rebuild test --flake ~/.nix-config#thinkbook";
         clean = "sudo nix-collect-garbage -d";

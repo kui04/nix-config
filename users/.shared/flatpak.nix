@@ -8,6 +8,7 @@ let
 in
 {
     # flatpak shared settings
+    services.flatpak.update.onActivation = true;
     services.flatpak.update.auto.enable = false;
     services.flatpak.uninstallUnmanaged = true;
 
