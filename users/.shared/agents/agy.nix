@@ -1,56 +1,18 @@
 {
-    lib,
     pkgs,
     ...
 }:
 let
     config = ../../.config/agy;
+    agentEnv = import ./env.nix { inherit pkgs; };
     sharedSkills = import ./skills.nix { inherit pkgs; };
     sharedSystemPrompt = ../../.config/agents/SYSTEM.md;
 
-    agy = pkgs.writeShellScriptBin "agy" ''
-        export PATH="${
-            lib.makeBinPath [
-                pkgs.nodejs
-                pkgs.python3
-                pkgs.git
-                pkgs.ripgrep
-                pkgs.fd
-                pkgs.jq
-                pkgs.unstable.codegraph
-            ]
-        }:$PATH"
-
-        settings_file="$HOME/.gemini/antigravity-cli/settings.json"
-        nix_settings="${config}/settings.json"
-
-        if [ -L "$settings_file" ]; then
-          rm "$settings_file"
-        fi
-
-        mkdir -p "$HOME/.gemini/antigravity-cli"
-        tmp=$(mktemp "$HOME/.gemini/antigravity-cli/settings.json.XXXXXX")
-
-        if [ -f "$settings_file" ] && [ -s "$settings_file" ]; then
-          ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$settings_file" "$nix_settings" > "$tmp"
-        else
-          cp "$nix_settings" "$tmp"
-        fi
-
-        chmod 0600 "$tmp"
-
-        if [ ! -f "$settings_file" ] || ! cmp -s "$tmp" "$settings_file"; then
-          mv "$tmp" "$settings_file"
-        else
-          rm "$tmp"
-        fi
-
-        exec ${lib.getExe pkgs.llm-agents.antigravity-cli} "$@"
-    '';
+    antigravityHub = agentEnv.wrap pkgs.unstable.antigravity-hub;
 in
 {
     home.packages = [
-        agy
+        antigravityHub
     ];
 
     # global instructions / system prompt for Antigravity

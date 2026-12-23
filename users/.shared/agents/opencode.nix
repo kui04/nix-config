@@ -5,13 +5,17 @@
 }:
 let
     opencodePackages = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system};
-    opencodeDesktop = opencodePackages.desktop;
+    agentEnv = import ./env.nix { inherit pkgs; };
+
     sharedSkills = import ./skills.nix { inherit pkgs; };
     sharedSystemPrompt = ../../.config/agents/SYSTEM.md;
+
+    opencode = agentEnv.wrap opencodePackages.opencode;
+    opencodeDesktop = agentEnv.wrap opencodePackages.desktop;
 in
 {
     home.packages = [
-        opencodePackages.opencode
+        opencode
         opencodeDesktop
     ];
 

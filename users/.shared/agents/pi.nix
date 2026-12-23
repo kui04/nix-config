@@ -6,23 +6,14 @@
 }:
 let
     config = ../../.config/pi;
+    agentEnv = import ./env.nix { inherit pkgs; };
     sharedSkills = import ./skills.nix { inherit pkgs; };
     sharedSystemPrompt = ../../.config/agents/SYSTEM.md;
 
     piPackage = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi;
 
     pi = pkgs.writeShellScriptBin "pi" ''
-        export PATH="${
-            lib.makeBinPath [
-                pkgs.nodejs
-                pkgs.python3
-                pkgs.git
-                pkgs.ripgrep
-                pkgs.fd
-                pkgs.jq
-                pkgs.unstable.codegraph
-            ]
-        }:$PATH"
+        export PATH="${agentEnv.path}:$PATH"
 
         settings_file="$HOME/.pi/agent/settings.json"
         nix_settings="${config}/settings.json"

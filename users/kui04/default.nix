@@ -40,7 +40,6 @@ in
             ripgrep
             vlc
             # from unstable
-            unstable.antigravity-hub
             unstable.hmcl
             unstable.vscode
             unstable.zellij
