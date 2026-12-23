@@ -79,8 +79,8 @@ decisions, or **Minimal MADR 4.0** for bounded choices.
   `### Confirmation`.
 - Anchor `### Confirmation` to a deterministic check whenever feasible (architecture boundary test,
   linter or `ast-grep` rule, dependency rule, or runnable CLI check). Deterministic checks block in
-  CI; LLM checks only advise. When editing governed source code, add a brief `// ADR-NNNN` comment
-  at non-obvious boundary points to connect local code back to the decision.
+  CI; LLM checks only advise. When editing governed source code, explain non-obvious constraints
+  directly in comments instead of proactively citing `ADR-NNNN` or `RFC-NNNN` IDs.
 - Exclude file-by-file task checklists, raw line numbers, and rollout schedules; those rot quickly
   and belong in the RFC or execution plan.
 
@@ -103,6 +103,10 @@ decisions, or **Minimal MADR 4.0** for bounded choices.
   vs `ADR-NNNN` discrepancy for human resolution.
 - **Zero-paraphrase handoff**: when delegating work governed by an ADR, pass the canonical file path
   and verbatim `Decision Outcome` / `Confirmation` lines instead of summarizing them.
+- **Self-contained code comments**: do not proactively reference ADR or RFC identifiers in source
+  code comments; explain the underlying invariant or constraint directly so the code stays readable
+  without chasing external document IDs that may move or be superseded. Only cite an ADR or RFC ID
+  in a comment when explicitly requested or required by repository tooling.
 - **Output language**: write generated ADRs in the target repository's documentation language, or
   the user's request language when starting a new repository.
 

@@ -49,7 +49,8 @@ Chosen option: "<Option 1>", because <concise justification mapped to Decision D
 
 - Governed boundary: <rule that code must preserve>
 - Automated check: `<deterministic command, test path, or linter rule>`
-- Code anchor: place `// ADR-NNNN` at <non-obvious entry point or boundary>
+- Code rationale: <non-obvious entry point or boundary; state the invariant directly without citing
+  ADR/RFC IDs>
 
 ## Pros and Cons of the Options
 
@@ -84,9 +85,9 @@ For bounded, single-team choices where inline rationale suffices, copy the Full 
 Prefer deterministic checks that block in CI. Use manual review only when no automated signal
 exists.
 
-| Invariant type           | Example deterministic check                                         |
-| ------------------------ | ------------------------------------------------------------------- |
-| Module / import boundary | `cargo test -p arch-tests lease_boundary` / `dependency-cruiser`    |
-| Banned API or pattern    | `ast-grep scan` rule or `rg -n '<banned>' src/` returning zero hits |
-| Schema / config contract | CI schema validator, `nix flake check`, or contract round-trip test |
-| Review-only fallback     | Checklist item in PR review plus `// ADR-NNNN` code anchor comment  |
+| Invariant type           | Example deterministic check                                                |
+| ------------------------ | -------------------------------------------------------------------------- |
+| Module / import boundary | `cargo test -p arch-tests lease_boundary` / `dependency-cruiser`           |
+| Banned API or pattern    | `ast-grep scan` rule or `rg -n '<banned>' src/` returning zero hits        |
+| Schema / config contract | CI schema validator, `nix flake check`, or contract round-trip test        |
+| Review-only fallback     | Checklist item in PR review; explain the invariant inline (no ADR/RFC IDs) |

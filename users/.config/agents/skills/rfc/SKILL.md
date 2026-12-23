@@ -108,6 +108,10 @@ Bucket (a) blocking question remains open.
   major pivots require a new RFC.
 - **Zero-paraphrase handoff**: pass canonical `path#ID` anchors (`docs/rfcs/NNNN-slug.md#FR-001`) or
   verbatim clauses across subagents and sessions—never natural-language summaries.
+- **Self-contained code comments**: do not proactively reference RFC or ADR identifiers in source
+  code comments; explain the underlying invariant or constraint directly so the code stays readable
+  without chasing external document IDs that may move or be superseded. Only cite an RFC or ADR ID
+  in a comment when explicitly requested or required by repository tooling.
 - **Zero fabricated data and language fit**: mark missing numbers `[NEEDS DATA: ...]`. Write
   generated RFCs in the target repository's `docs/` language, or the user's request language in new
   repositories.
