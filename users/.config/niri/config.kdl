@@ -360,6 +360,12 @@ window-rule {
     match app-id="io.missioncenter.MissionCenter"
     open-floating true
 }
+window-rule {
+    match app-id="^flameshot$"
+    match app-id="^org\\.flameshot\\.Flameshot$"
+    open-floating true
+    geometry-corner-radius 0
+}
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -782,7 +788,7 @@ binds {
         screenshot-screen
     }
     Super+Shift+S {
-        screenshot
+        spawn "flameshot" "gui"
     }
     // Alt+Print { screenshot-window; }
     // Applications such as remote-desktop clients and software KVM switches may

@@ -7,17 +7,17 @@
 # it back in postInstall so the rest of the recipe is reused unchanged.
 final: prev:
 let
-    version = "2.42.0";
-    buildId = "6194469217894400";
+    version = "2.43.1";
+    buildId = "4643048328658944";
 
     sources = {
         x86_64-linux = {
             platform = "linux-x64";
-            hash = "sha256-PWdjZbr1YgWE3dgeFPJbYtaIb43XUwXsBtKCfL+Jh7I=";
+            hash = "sha256-Ku1ZvFvoxQ32s7dQC6ebhz3M132AhgbofOVPGXHM5Eo=";
         };
         aarch64-linux = {
             platform = "linux-arm";
-            hash = "sha256-DBIIu72uxVtd8IDwlk0K2RddE+PXDe+C/khY1UnYkXU=";
+            hash = "sha256-eKc2d2F0IJxHzAALUk4K32m/PrV3F4YwpYrc/BcL0xE=";
         };
     };
 

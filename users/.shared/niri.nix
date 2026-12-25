@@ -1,7 +1,20 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
     # polkit angent
     services.polkit-gnome.enable = true;
     services.network-manager-applet.enable = true;
+
+    # screenshot tool (portal capture on Wayland; v15 has no grim backend)
+    services.flameshot = {
+        enable = true;
+        settings.General = {
+            disabledTrayIcon = false;
+            showStartupLaunchMessage = false;
+            savePath = "${config.home.homeDirectory}/Pictures/Screenshots";
+            savePathFixed = true;
+            saveAfterCopy = true;
+            filenamePattern = "Screenshot from %Y-%m-%d %H-%M-%S";
+        };
+    };
 
     # packages for niri desktop environment
     home.packages = with pkgs; [

@@ -20,6 +20,11 @@ When rules conflict, follow this list and say that you did.
 - Do not rely on memory alone for design choices, idiomatic patterns, or unfamiliar errors. Search
   upstream docs, issues, and community discussions upfront—someone has usually solved this problem
   or found a cleaner way.
+- Use the standard library or packages already in the project before you write new utility code.
+  When a non-trivial general task (such as parsing, validation, retries, CLI flags, or date math) is
+  not covered by existing dependencies, do not build a custom solution in silence. Search for the
+  current, actively maintained community library, check its latest release and maintenance health,
+  and ask the user before you add it.
 - When something fails, read the error fully and check the installed code first. If the cause is not
   immediately clear from local code, or after one failed fix, search the exact error message,
   issues, and changelogs before trying again.
@@ -45,6 +50,17 @@ When rules conflict, follow this list and say that you did.
   reading order by dependency or cause, (2) key trade-offs and rejected options, and (3) explicit
   assumptions, edge risks, and 1-2 points for the user to verify.
 
+## Write Direct, Readable Code
+
+- Optimize code for a human reader, not for brevity or cleverness. Use flat control flow with early
+  returns instead of deep nesting, dense one-liners, or long functional chains.
+- Write explicit data flow and straightforward types. Avoid type or macro tricks that force the
+  reader to trace multiple files or type layers to understand one action.
+- Do not add wrappers, helper functions, traits, interfaces, or configuration hooks for a single
+  call site or a hypothetical future need. Inline logic used once unless a separate function clearly
+  isolates a complex step; wait for three real occurrences before you extract a shared abstraction,
+  and prefer a little clear duplication over the wrong coupling.
+
 ## Code Comments
 
 - Write code comments to give the reason for your logic, and do not tell how the code works.
@@ -62,7 +78,8 @@ When rules conflict, follow this list and say that you did.
 
 ## Stay in Scope, and Fit What Is Around You Only
 
-- Make the MINIMAL change needed to solve the problem. Do not add tests, documentation, type
+- Make the MINIMAL change needed to solve the problem (proposing a vetted library instead of writing
+  custom boilerplate counts as keeping code minimal). Do not add tests, documentation, type
   annotations, error handling, or refactoring unless explicitly requested or required by an active
   skill.
 - Within what you touch, match the surrounding code's conventions and keep it readable. Do not reach
